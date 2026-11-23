@@ -32,7 +32,7 @@ test('schedule CAPI authenticates journeys and delivers once with fixed source',
     assert.equal((await request({ action: 'start', flow: 'en' }, { origin: 'https://evil.example' })).statusCode, 403);
     assert.equal((await request({ action: 'complete', path: '/thank-you/' })).statusCode, 400);
     assert.equal((await request('x'.repeat(9000))).statusCode, 413);
-    for (const [flow, path] of [['en', '/thank-you/'], ['es', '/es/thank-you/'], ['vsl', '/vsl/thank-you/']]) {
+    for (const [flow, path] of [['en', '/thank-you/'], ['es', '/es/thank-you/'], ['vsl', '/vsl/thank-you/'], ['military', '/military/thank-you/'], ['follow-up-en', '/follow-up/thank-you/'], ['follow-up-es', '/es/follow-up/thank-you/']]) {
       const start = await request({ action: 'start', flow, fbc: 'fb.1.123.click', email: 'never-forward@example.com' });
       const ticket = start.body.ticket;
       assert.equal(start.statusCode, 200);
@@ -44,7 +44,7 @@ test('schedule CAPI authenticates journeys and delivers once with fixed source',
       assert.equal(events.length, before + 1);
       assert.equal((await request({ action: 'complete', ticket, path })).body.reason, 'already_sent');
       const event = events.at(-1).data[0];
-      assert.equal(event.event_name, 'custom_schedule');
+      assert.equal(event.event_name, flow === 'military' ? 'custom_military_lead' : flow.startsWith('follow-up-') ? 'custom_follow_up' : 'custom_schedule');
       assert.equal(event.event_source_url, 'https://app.vanderwallimmigration.com/');
       assert.equal(event.action_source, 'website');
       assert.equal(event.user_data.fbc, 'fb.1.123.click');

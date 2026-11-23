@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const build = overrides => execFileSync(process.execPath,['scripts/build.mjs'],{env:{...process.env,SITE_URL:'',INTAKE_WEBHOOK_URL:'',GA4_ID:'',GOOGLE_ADS_ID:'',VERCEL_PROJECT_PRODUCTION_URL:'',VERCEL_ENV:'preview',...overrides}});
 test('deployment emits clean bilingual static output and safe configuration', () => {
   try {
     build({});
+    for (const file of readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html'))) {
+      const html = readFileSync(`dist/${file}`, 'utf8');
+      assert.equal((html.match(/src="\/meta-schedule\.js"/g) || []).length, 1, `CAPI coverage: ${file}`);
+    }
     for (const path of ['dist/index.html', 'dist/es/index.html']) {
       const page = readFileSync(path, 'utf8');
       assert.doesNotMatch(page, /<form[^>]*\bhidden\b/);

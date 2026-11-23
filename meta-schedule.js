@@ -1,7 +1,7 @@
 (() => {
   const attributionKey = 'vw-meta-attribution';
   const journeyKey = 'vw-meta-journey';
-  const destinations = { '/thank-you/': 'en', '/es/thank-you/': 'es', '/vsl/thank-you/': 'vsl' };
+  const destinations = { '/thank-you/': 'en', '/es/thank-you/': 'es', '/vsl/thank-you/': 'vsl', '/military/thank-you/': 'military', '/follow-up/thank-you/': 'follow-up-en', '/es/follow-up/thank-you/': 'follow-up-es' };
   const path = location.pathname.replace(/\/?$/, '/');
   const cookie = name => document.cookie.split('; ').find(v => v.startsWith(`${name}=`))?.slice(name.length + 1);
   const read = key => { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } };
@@ -42,6 +42,9 @@
       .finally(() => { starting = null; });
     return starting;
   }
+  if (path === '/follow-up/') start('follow-up-en');
+  if (path === '/es/follow-up/') start('follow-up-es');
+  if (path === '/military/') start('military');
   if (path === '/book/') start('en');
   if (path === '/es/book/') start('es');
   document.addEventListener('booking-calendar-opened', () => start('vsl'));

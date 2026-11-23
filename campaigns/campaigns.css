@@ -1,0 +1,18 @@
+.campaign-page { padding: 3rem 0; background: #f6f9fa; }
+.campaign-copy { max-width: 900px; }
+.campaign-copy h1 { font-family: Oswald, sans-serif; color: #124b64; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+.campaign-copy h2 { margin-top: 2rem; color: #124b64; }
+.campaign-copy p, .campaign-benefits { line-height: 1.8; }
+.campaign-lead { font-size: 1.2rem; }
+.campaign-benefits { padding-left: 1.5rem; }
+.campaign-benefits li { margin-bottom: 1rem; }
+.campaign-form { margin-top: 3rem; scroll-margin-top: 2rem; }
+.campaign-form h2 { text-align: center; }
+.quick-exit { position: fixed; top: 8px; right: 8px; z-index: 1000; padding: .65rem 1rem; background: white; color: #124b64; border: 2px solid #124b64; border-radius: 6px; font-weight: bold; }
+.tvisa-page .site-header { padding-top: 3rem; }
+.tvisa-faq { max-width: 900px; margin: 2rem auto; padding: 1rem; line-height: 1.7; }
+.tvisa-faq details { margin: 1rem 0; }
+.tvisa-faq summary { cursor: pointer; font-weight: bold; }
+
+.vsl-flow .tvisa-faq { display: none; }
+.campaign-copy > p { margin: 1rem 0; }

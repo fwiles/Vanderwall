@@ -31,4 +31,28 @@ test('browser preserves attribution across booking redirect and ignores refresh/
   assert.equal(pageviews.length, 9);
   assert.equal(new Set(pageviews.map(v => v.eventId)).size, 9);
   assert.match(pageviews[1].fbc, /^fb\.1\.\d+\.click123$/);
+  await run('/military/thank-you/');
+  assert.equal(calls.length, 4, 'direct military confirmation cannot convert');
+  await run('/military/');
+  assert.equal(calls.at(-1).flow, 'military');
+  await run('/vsl/thank-you/');
+  assert.equal(calls.at(-1).action, 'start', 'military journey cannot convert as a VSL');
+  await run('/military/thank-you/');
+  assert.equal(calls.at(-1).path, '/military/thank-you/');
+  const afterMilitary = calls.length;
+  await run('/military/thank-you/');
+  assert.equal(calls.length, afterMilitary);
+  for (const prefix of ['', 'es/']) {
+    await run(`/${prefix}follow-up/`);
+    assert.equal(calls.at(-1).flow, prefix ? 'follow-up-es' : 'follow-up-en');
+    await run(`/${prefix}follow-up/thank-you/`);
+    assert.equal(calls.at(-1).action, 'complete');
+  }
+  for (const pathname of ['/fiance-visas/vsl/', '/es/fiance-visas/vsl/', '/t-visa/vsl/', '/es/t-visa/vsl/']) {
+    await run(pathname, '', true);
+    assert.equal(calls.at(-1).flow, 'vsl');
+    await run('/vsl/thank-you/');
+    assert.equal(calls.at(-1).action, 'complete');
+  }
+
 });

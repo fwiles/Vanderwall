@@ -1,0 +1,474 @@
+[
+  {
+    "text": "Meta Ads:  ",
+    "tabId": "t.0"
+  },
+  {
+    "text": "FINAL Meta ads for the agency – T Visa (03 Final Edits - For Agency > Meta Ads, v3.1)",
+    "tabId": "t.0"
+  },
+  {
+    "text": "VSL Video:",
+    "tabId": "t.feti8d8qelaf"
+  },
+  {
+    "text": "FINAL VSL video for the agency – TVisa_VSL_EN_16x9.mp4 (03 Final Edits - For Agency > VSL > English)",
+    "tabId": "t.feti8d8qelaf"
+  },
+  {
+    "text": "Lawmatics Form:\u000b\u000b<!-- Start Lawmatics Embedded Snippet -->",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "<script id=\"lm-embedded-script\">",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "!function(e,t,n,a,s,c,i){if(!e[s]){i=e[s]=function(){i.process?i.process.apply(i,arguments):i.queue.push(arguments)},i.queue=[],i.t=1*new Date;var o=t.createElement(n);o.async=1,o.src=a+\"?t=\"+Math.ceil(new Date/c)*c;var r=t.getElementsByTagName(n)[0];r.parentNode.insertBefore(o,r)}}(window,document,\"script\",\"https://navi.lawmatics.com/intake.min.js\",\"lm_intake\",864e5),lm_intake(\"1b779f95-4ddd-47ce-9ab3-c340ba6fb7c4\", \"lm-embedded-script\", {});",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "</script>",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "<!-- End Lawmatics Embedded Snippet -->",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "\u000b\u000bVidalytics:\u000b\u000b<div id=\"vidalytics_embed_AUNCihTmzwbyLLp3\" style=\"width: 100%; position:relative; padding-top: 56.25%;\"></div>",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "<script type=\"text/javascript\">",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "(function (v, i, d, a, l, y, t, c, s) {",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "    y='_'+d.toLowerCase();c=d+'L';if(!v[d]){v[d]={};}if(!v[c]){v[c]={};}if(!v[y]){v[y]={};}var vl='Loader',vli=v[y][vl],vsl=v[c][vl + 'Script'],vlf=v[c][vl + 'Loaded'],ve='Embed';",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "    if (!vsl){vsl=function(u,cb){",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "        if(t){cb();return;}s=i.createElement(\"script\");s.type=\"text/javascript\";s.async=1;s.src=u;",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "        if(s.readyState){s.onreadystatechange=function(){if(s.readyState===\"loaded\"||s.readyState==\"complete\"){s.onreadystatechange=null;vlf=1;cb();}};}else{s.onload=function(){vlf=1;cb();};}",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "        i.getElementsByTagName(\"head\")[0].appendChild(s);",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "    };}",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "    vsl(l+'loader.min.js',function(){if(!vli){var vlc=v[c][vl];vli=new vlc();}vli.loadScript(l+'player.min.js',function(){var vec=v[d][ve];t=new vec();t.run(a);});});",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "})(window, document, 'Vidalytics', 'vidalytics_embed_AUNCihTmzwbyLLp3', 'https://fast.vidalytics.com/embeds/e24TCOvn/AUNCihTmzwbyLLp3/');",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "</script>",
+    "tabId": "t.m7as5sezylw4"
+  },
+  {
+    "text": "Lawmatics Form:\u000b\u000b<!-- Start Lawmatics Embedded Snippet -->",
+    "tabId": "t.lgscl72ci3jc"
+  },
+  {
+    "text": "<script id=\"lm-embedded-script\">",
+    "tabId": "t.lgscl72ci3jc"
+  },
+  {
+    "text": "!function(e,t,n,a,s,c,i){if(!e[s]){i=e[s]=function(){i.process?i.process.apply(i,arguments):i.queue.push(arguments)},i.queue=[],i.t=1*new Date;var o=t.createElement(n);o.async=1,o.src=a+\"?t=\"+Math.ceil(new Date/c)*c;var r=t.getElementsByTagName(n)[0];r.parentNode.insertBefore(o,r)}}(window,document,\"script\",\"https://navi.lawmatics.com/intake.min.js\",\"lm_intake\",864e5),lm_intake(\"54419a99-9a69-47e4-be77-917e3cc07591\", \"lm-embedded-script\", {});",
+    "tabId": "t.lgscl72ci3jc"
+  },
+  {
+    "text": "</script>",
+    "tabId": "t.lgscl72ci3jc"
+  },
+  {
+    "text": "<!-- End Lawmatics Embedded Snippet -->",
+    "tabId": "t.lgscl72ci3jc"
+  },
+  {
+    "text": "\u000b\u000bVidalytics:\u000b\u000b(Sam to fill)",
+    "tabId": "t.lgscl72ci3jc"
+  },
+  {
+    "text": "Source: \"T Visa VSL and Meta Ad Campaign\" doc (Form Questions section). Questions marked DRAFT were added to complete the form; Candace to approve them.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "How the form works",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "This is a private, trauma-informed form. Keep it short. Never ask the person to describe what happened (the VSL promises \"You don't have to write down what happened\"). Ask for safe contact preferences, and follow them exactly.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Questions",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Question 1 – Are you contacting us for yourself or for someone else?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "English: Are you contacting us for yourself or for someone else?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Answers: For myself / For someone else",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Español: ¿Nos contactas por ti o por otra persona?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Respuestas: Por mí / Por otra persona",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Logic: For someone else → ask 1A. For myself → ask 1B (DRAFT).",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Question 1A – (Only if someone else) Is the person you're asking about in the U.S.?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "English: Is the person you're asking about in the United States?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Answers: Yes / No / Not sure",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Español: ¿La persona por la que preguntas está en Estados Unidos?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Respuestas: Sí / No / No estoy seguro(a)",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Logic: No → disqualify (Message A). Not sure → continue, flag \"Location unclear.\"",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Question 1B (DRAFT) – (Only if for myself) Are you in the U.S. right now?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "English: Are you in the United States right now?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Answers: Yes / No",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Español: ¿Estás en Estados Unidos ahorita?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Respuestas: Sí / No",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Logic: No → disqualify (Message A).",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Question 2 – Consultation",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "English: Would you be willing to invest $150 in a 45-minute consultation directly with an immigration attorney to discuss your case and immigration options?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Answers: A. Yes, I am ready to invest $150 to speak directly with an immigration attorney about my case. / B. I am open to a paid consultation, but I am not ready to schedule it yet. / C. I am looking for free or pro bono immigration assistance.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Español (DRAFT): ¿Estarías dispuesto(a) a invertir $150 en una consulta de 45 minutos directamente con un abogado de inmigración para hablar de tu caso y tus opciones?",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Respuestas (DRAFT): A. Sí, estoy listo(a) para invertir $150 y hablar directamente con un abogado de inmigración. / B. Me interesa una consulta pagada, pero todavía no estoy listo(a) para agendarla. / C. Busco ayuda migratoria gratis o pro bono.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Logic: A and B→ continue to the calendar. C → show Message C (free-help resources).",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Question 3 (DRAFT) – Safe contact",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "English: What is the safest way to reach you? (Phone call / Text / Email).",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Español: ¿Cuál es la forma más segura de contactarte? (Llamada / Mensaje de texto / Correo). ",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Never disqualifies. Show these answers on the appointment record and in the Lawmatics contact; staff must follow them.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Messages shown after each outcome (DRAFT)",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Message A (not in the U.S.) EN: Thank you for reaching out. The T visa is generally for people who are in the United States. If the situation is different, please call us at (503) 206-8414. If anyone is in danger, call 911 or the National Human Trafficking Hotline at 1-888-373-7888.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Mensaje A (ES): Gracias por escribirnos. La visa T generalmente es para personas que están en Estados Unidos. Si la situación es diferente, llámanos al (503) 206-8414. Si alguien está en peligro, llama al 911 o a la Línea Nacional contra la Trata de Personas al 1-888-373-7888.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Message B (not ready yet) EN: Thank you. Whenever you're ready, you can come back to this page or call us at (503) 206-8414. We'll only contact you the way you told us is safe.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Mensaje B (ES): Gracias. Cuando estés listo o lista, puedes regresar a esta página o llamarnos al (503) 206-8414. Solo te vamos a contactar de la forma que nos dijiste que es segura.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Message C (free help) EN: Thank you for letting us know. Our firm offers paid legal representation, so we may not be the right fit. Free and low-cost help may be available from nonprofit legal organizations and DOJ-accredited representatives. The National Human Trafficking Hotline (1-888-373-7888, text 233733) can connect you with local services.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Mensaje C (ES): Gracias por decirnos. Nuestra firma ofrece representación legal pagada, así que tal vez no somos la mejor opción. Puedes encontrar ayuda gratis o de bajo costo con organizaciones sin fines de lucro y representantes acreditados por el Departamento de Justicia. La Línea Nacional contra la Trata de Personas (1-888-373-7888, texto 233733) te puede conectar con servicios en tu área.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Success EN: Thank you. Pick a time below for your confidential consultation. We'll contact you only the way you told us is safe.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Éxito ES: Gracias. Escoge abajo un horario para tu consulta confidencial. Solo te vamos a contactar de la forma que nos dijiste que es segura.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Tags and routing (Sam, Lawmatics)",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Tag every submission: Campaign = TVisa-2026-11, Language = EN/ES, Source = Meta-VSL, For = Self/Someone else.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Safe-contact answers must show on the appointment and contact record. No automated texts or emails unless the person chose that channel as safe.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Don't send drip emails or texts to these leads unless the person says email or text is safe.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Disqualified leads are kept as contacts (not deleted) so we can measure ad quality.",
+    "tabId": "t.8hp8d3trr3f9"
+  },
+  {
+    "text": "Source: \"T Visa VSL and Meta Ad Campaign\" doc (Landing page copy and Landing Page - SPANISH sections). Copy word for word. Items marked DRAFT were added to complete the page; Candace to approve.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Page structure (both languages)",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Quick Exit button, fixed in the top-right corner on every screen size (it leaves the site immediately, e.g., to a weather site, and replaces the page in browser history). The VSL tells viewers it's there.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Attorney Advertising label (small, top of page)",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Headline and subheadline",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Video introduction and VSL",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Primary button under the video (scrolls to the form)",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Safety box (DRAFT): In immediate danger: call 911. National Human Trafficking Hotline: 1-888-373-7888, text 233733. Watch on a device that feels safe and private.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "FAQ",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Booking form (see the Form Questions tab)",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Disclaimer footer",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "No stock photos of distress, abuse or real-looking victims. Keep the page calm and simple. Repeat the primary button after the FAQ.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "English page",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Top label: Attorney Advertising",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Headline: When Work Stops Feeling Like a Choice",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Subheadline: Trafficking can happen at ordinary jobs and in ordinary homes. Get clear answers about the T visa, for yourself or someone you care about.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Video introduction: In about 10 minutes, immigration attorney Candace walks through everyday examples of what trafficking can look like, what the T visa is, who it may help, and the risks and delays to know about first.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Primary CTA: Request a Confidential Consultation",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Frequently asked questions",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Do I have to know whether this was trafficking before I contact you? No. Many people are unsure. A legal consultation can help you understand how the law may apply.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Do I need a police report? Applicants generally need to have had contact with law enforcement about the trafficking, unless an exception applies. The right evidence depends on the facts. Please talk to an attorney before contacting authorities if you have concerns.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "What if I was paid for my work? Being paid does not automatically rule out trafficking. It also does not prove that trafficking occurred. An attorney would need to review the circumstances.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "How long does a T visa take? Recent published USCIS processing times have been more than two years, and they can change.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Will filing protect me from deportation? A pending application alone does not provide status or protection from removal, but an attorney may be able to use it to argue against deportation.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Can my family be included? Certain family members may be eligible. The rules depend on the applicant's age and on whether family members face danger of retaliation.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "How much does it cost? USCIS does not charge T visa applicants filing fees on forms through adjustment of status. Legal fees are separate and are explained on a cost sheet at the consultation.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Will you contact me in a way that keeps this private? We will follow the contact preferences you give us. Please tell us if a phone, email, or time of day is not safe.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Disclaimer: Attorney Advertising. This page provides general information and is not legal advice. Submitting a form does not create an attorney-client relationship. Every case is different, and prior results do not guarantee a similar outcome.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Spanish page (Español de México)",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Etiqueta superior (DRAFT): Publicidad de abogados",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Titular: Cuando trabajar ya no se siente como una decisión",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Subtítulo: La trata puede pasar en trabajos comunes y en casas comunes. Obtén respuestas claras sobre la visa T, para ti o para alguien que te importa.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Introducción al video: En unos 10 minutos, Paula Smith, de Vanderwall Immigration, explica con ejemplos de la vida diaria cómo puede verse la trata, qué es la visa T, a quién podría ayudar y los riesgos y demoras que conviene conocer primero.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Llamado principal: Pide una consulta confidencial",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Botón de salida (DRAFT): Salida rápida",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Preguntas frecuentes",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Tengo que saber si fue trata antes de contactarlos? No. Mucha gente no está segura. Una consulta legal te puede ayudar a entender cómo aplica la ley en tu caso.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Necesito un reporte de policía? Normalmente, quien solicita tiene que haber tenido contacto con las autoridades sobre la trata, a menos que aplique una excepción. Las pruebas correctas dependen de los hechos. Si te preocupa hablar con las autoridades, platícalo primero con un abogado.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Y si me pagaban por mi trabajo? Que te pagaran no descarta automáticamente la trata. Tampoco demuestra que hubo trata. Un abogado tendría que revisar las circunstancias.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Cuánto tarda una visa T? Los tiempos publicados recientemente por USCIS han sido de más de dos años, y pueden cambiar.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Presentar la solicitud me protege de la deportación? Una solicitud pendiente, por sí sola, no da estatus ni protección contra la deportación, pero un abogado podría usarla para argumentar en contra de la deportación.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Puedo incluir a mi familia? Algunos familiares podrían calificar. Las reglas dependen de la edad de quien solicita y de si sus familiares corren peligro de represalias.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Cuánto cuesta? USCIS no les cobra a los solicitantes de visa T las tarifas de los formularios hasta el ajuste de estatus. Los honorarios legales son aparte y se explican en una hoja de costos durante la consulta.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "¿Me van a contactar de forma que esto quede en privado? Vamos a seguir las preferencias de contacto que nos des. Avísanos si algún teléfono, correo u horario no es seguro.",
+    "tabId": "t.gjkzwz4vc591"
+  },
+  {
+    "text": "Aviso legal: Publicidad de abogados. Esta página ofrece información general y no es asesoría legal. Enviar un formulario no crea una relación abogado-cliente. Cada caso es diferente y los resultados anteriores no garantizan un resultado parecido.",
+    "tabId": "t.gjkzwz4vc591"
+  }
+]

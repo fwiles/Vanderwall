@@ -1,4 +1,4 @@
-import { mkdir, cp, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdir, cp, readFile, writeFile, rm, readdir } from 'node:fs/promises';
 import { instantFields } from './instant-fields.mjs';
 import { disqualificationMessages } from '../lib/instant-schema.js';
 import { buildServicePages } from './service-pages.mjs';
@@ -90,3 +90,21 @@ for (const path of ['fiance-visas/vsl/', 'es/fiance-visas/vsl/']) {
   html = html.replace('<!-- DEPLOY_METADATA -->', origin ? `<link rel="canonical" href="${origin}/${path}">\n<link rel="alternate" hreflang="en" href="${origin}/fiance-visas/vsl/">\n<link rel="alternate" hreflang="es" href="${origin}/es/fiance-visas/vsl/">` : '');
   await writeFile(page, html);
 }
+
+// New campaign pages reuse existing branded templates and source copy.
+const { buildCampaignPages } = await import('./campaign-pages.mjs');
+await buildCampaignPages(output, origin);
+// Enforce CAPI PageView coverage for every emitted HTML page, including 404.
+async function installPageviews(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
+    if (entry.isDirectory()) await installPageviews(file);
+    else if (entry.name.endsWith('.html')) {
+      let html = await readFile(file, 'utf8');
+      html = html.replace(/<script\b[^>]*\bsrc=["']\/meta-schedule\.js["'][^>]*>\s*<\/script>/g, '');
+      html = html.replace('</head>', '<script defer src="/meta-schedule.js"></script></head>');
+      await writeFile(file, html);
+    }
+  }
+}
+await installPageviews(output);

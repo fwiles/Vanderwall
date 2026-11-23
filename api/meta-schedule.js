@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 
 const SOURCE = 'https://app.vanderwallimmigration.com/';
-const destinations = { en: '/thank-you/', es: '/es/thank-you/', vsl: '/vsl/thank-you/' };
+const destinations = { en: '/thank-you/', es: '/es/thank-you/', vsl: '/vsl/thank-you/', military: '/military/thank-you/', 'follow-up-en': '/follow-up/thank-you/', 'follow-up-es': '/es/follow-up/thank-you/' };
 const lifetime = 86400;
 const clean = (v, max) => typeof v === 'string' && v.length <= max ? v : undefined;
 const sign = value => createHmac('sha256', process.env.META_CAPI_ACCESS_TOKEN).update(value).digest('base64url');
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     return reply(200, { ok: true, ticket: `${encoded}.${sign(encoded)}` });
   }
   let journey;
-  const eventName = input.action === 'pageview' ? 'PageView' : 'custom_schedule';
+  let eventName = input.action === 'pageview' ? 'PageView' : 'custom_schedule';
   if (input.action === 'pageview') {
     if (typeof input.eventId !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(input.eventId)) return reply(400, { ok: false, reason: 'invalid_event' });
     journey = { id: input.eventId, fbc: clean(input.fbc, 500), fbp: clean(input.fbp, 200) };
@@ -68,8 +68,12 @@ export default async function handler(req, res) {
     const expected = sign(encoded);
     if (extra || !signature || signature.length !== expected.length || !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) throw new Error();
     journey = JSON.parse(Buffer.from(encoded, 'base64url').toString());
-    if (now < journey.issued || now - journey.issued >= lifetime || destinations[journey.flow] !== input.path) throw new Error();
+    if (!Object.hasOwn(destinations, journey.flow) || now < journey.issued || now - journey.issued >= lifetime || destinations[journey.flow] !== input.path) throw new Error();
   } catch { return reply(400, { ok: false, reason: 'invalid_journey' }); }
+  if (input.action === 'complete') {
+    if (journey.flow === 'military') eventName = 'custom_military_lead';
+    else if (journey.flow.startsWith('follow-up-')) eventName = 'custom_follow_up';
+  }
   const key = `vanderwall:${eventName}:${journey.id}`;
   try {
     // Atomic persistent claim prevents refreshes/concurrent instances from resending.
