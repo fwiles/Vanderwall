@@ -33,7 +33,7 @@ test('browser preserves attribution across booking redirect and ignores refresh/
   assert.match(pageviews[1].fbc, /^fb\.1\.\d+\.click123$/);
   await run('/military/thank-you/');
   assert.equal(calls.length, 4, 'direct military confirmation cannot convert');
-  await run('/military/');
+  await run('/military-parole-in-place/vsl/');
   assert.equal(calls.at(-1).flow, 'military');
   await run('/vsl/thank-you/');
   assert.equal(calls.at(-1).action, 'start', 'military journey cannot convert as a VSL');

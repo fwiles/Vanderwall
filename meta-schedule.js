@@ -44,7 +44,7 @@
   }
   if (path === '/follow-up/') start('follow-up-en');
   if (path === '/es/follow-up/') start('follow-up-es');
-  if (path === '/military/') start('military');
+  if (path === '/military-parole-in-place/vsl/') start('military');
   if (path === '/book/') start('en');
   if (path === '/es/book/') start('es');
   document.addEventListener('booking-calendar-opened', () => start('vsl'));

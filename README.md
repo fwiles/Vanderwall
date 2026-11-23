@@ -142,11 +142,11 @@ This is redirect-based measurement, not independent booking verification. A visi
 
 Validation: `npm test` exercises signed tickets, route matching, concurrent/repeat delivery, fixed source URL, payload exclusion, missing configuration, and ambiguous upstream failures. Live Meta Test Events and actual Lawmatics redirects still require verification on the configured deployment.
 
-## November 23 campaign additions (local, not deployed)
+## November 23 campaign additions
 
 - Drip follow-up: `/follow-up/` and `/es/follow-up/`, from Samuel's exact bilingual copy in `copy/drip-source.json`. These use the supplied follow-up Lawmatics forms, not new-lead screening. Confirmation destinations: `/follow-up/thank-you/` and `/es/follow-up/thank-you/`. These emit `custom_follow_up`, separate from new-intake bookings.
 - T Visa: `/t-visa/vsl/` and `/es/t-visa/vsl/`, using the existing VSL design and local service-fit questionnaire pattern. Both share `/vsl/thank-you/` and `custom_schedule`, along with AOS and fiancé VSL. English video is supplied; Spanish is a draft awaiting its video. The source's safe-contact field is **not present in the supplied Lawmatics form**. Sam must add it and configure safe-channel automations before T Visa launch. Do not collect a local-only preference or promise it was delivered. Questionnaire answers remain in memory and are not sent to CRM or analytics; source requests to retain disqualified contacts/flags are not implemented by this existing VSL pattern. Source marked-draft copy remains for client review.
-- Military: `/military/thank-you/` confirms receipt of an inquiry and emits `custom_military_lead` only with a signed prior `military` journey. `/military/` is reserved as its journey-start route. The landing page itself is deferred by the user pending the correct brief. If its eventual route differs, update the start mapping before launch. No Meta Ads Manager custom-conversion object has been created; configure one against this custom event when the campaign is set up, not against the URL.
+- Military: `/military/thank-you/` confirms receipt of an inquiry and emits `custom_military_lead` only with a signed prior `military` journey. The military page added independently on main at `/military-parole-in-place/vsl/` starts this journey. Its supplied contact form is `a7c05e63-5862-4761-8878-2078a14dc601`. The source-document mismatch still needs clarification, but the existing page is preserved for review. No Meta Ads Manager custom-conversion object has been created; configure one against this custom event when the campaign is set up, not against the URL.
 - Every generated HTML file, including 404, receives exactly one `/meta-schedule.js` inclusion at the end of its head. Fiancé calendars now start the shared VSL journey. Only PageView fires on page load; merely opening a calendar does not emit a conversion.
 - **The server's event_source_url stays fixed at `https://app.vanderwallimmigration.com/` for every event.** It must never derive from the current page, destination, hostname, query, request input, or environment.
 
@@ -157,6 +157,6 @@ Sam's redirect handoff (after deployment):
 | AOS / fiancé / T Visa VSLs, both languages | `https://go.vanderwallimmigration.com/vsl/thank-you/` |
 | EN drip: `3da0fa12-923b-40bf-bc16-5eb8b9aa79a9` | `https://go.vanderwallimmigration.com/follow-up/thank-you/` |
 | ES drip: `bbdfa65a-2faf-479e-819e-2d3af463af90` | `https://go.vanderwallimmigration.com/es/follow-up/thank-you/` |
-| Military (form pending) | `https://go.vanderwallimmigration.com/military/thank-you/` |
+| Military: `a7c05e63-5862-4761-8878-2078a14dc601` | `https://go.vanderwallimmigration.com/military/thank-you/` |
 
 Redirects must occur only after successful submission/booking, in the same tab and origin. Signed journeys deduplicate reloads but redirects are not independent booking verification. Sam owns Lawmatics redirects; no settings were changed and no live leads/bookings submitted during implementation. Public form metadata currently reports null redirects for T Visa EN and both drip forms.
