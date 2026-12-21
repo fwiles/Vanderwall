@@ -46,6 +46,21 @@ test('deployment emits clean bilingual static output and safe configuration', ()
         assert.doesNotMatch(page, /DEPLOY_METADATA/);
       }
     }
+    for (const slug of ['tourist-visa', 'interview-prep', 'mandamus', 'file-review']) {
+      for (const lang of ['en', 'es']) {
+        const prefix = lang === 'es' ? 'es/' : '';
+        const page = readFileSync(`dist/${prefix}${slug}/index.html`, 'utf8');
+        const form = page.match(/<form[\s\S]*?<\/form>/)[0];
+        assert.ok(form.includes(`action="/${prefix}${slug}/book/"`), `${slug} ${lang} landing must post to its own booking page`);
+        assert.doesNotMatch(form, /\bname=|\/api\//, 'service answers must not be transmitted');
+        const booking = readFileSync(`dist/${prefix}${slug}/book/index.html`, 'utf8');
+        assert.ok(booking.includes(`<html lang="${lang}">`));
+        assert.ok(booking.includes(`class="site-header__lang" href="/${lang === 'es' ? '' : 'es/'}${slug}/book/"`));
+        assert.match(booking, /lm_intake\("[a-f0-9-]{36}", "lm-embedded-script"/);
+        assert.match(booking, /https:\/\/navi.lawmatics.com\/intake.min.js/);
+        assert.doesNotMatch(booking, /DEPLOY_METADATA/);
+      }
+    }
     const instant = readFileSync('dist/instant/index.html', 'utf8');
     assert.equal((instant.match(/class="instant-step"/g) || []).length, 6);
     assert.equal((instant.match(/type="radio"/g) || []).length, 25);

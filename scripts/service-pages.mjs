@@ -17,6 +17,7 @@ export async function buildServicePages(output, origin) {
       const path = `${prefix}${page.slug}/`;
       const other = `/${es ? '' : 'es/'}${page.slug}/`;
       const c = page[language];
+      const bookPath = page.book ? `${page.slug}/book/` : 'book/';
       let html = await readFile(new URL(`../${prefix}index.html`, import.meta.url), 'utf8');
       html = replace(html, /<title>[\s\S]*?<\/title>/, `<title>${escape(c.title)}</title>`);
       html = replace(html, /<meta content="[^"]*" name="description"\/>/, `<meta content="${escape(c.description)}" name="description"/>`);
@@ -26,7 +27,7 @@ export async function buildServicePages(output, origin) {
       html = replace(html, /<p class="hero__lead">[\s\S]*?<\/p>/, `<p class="hero__lead">${escape(c.lead)}</p>`);
       html = replace(html, /<ul class="checks">[\s\S]*?<\/ul>/, `<ul class="checks">${c.checks.map(check).join('\n')}</ul>`);
       html = replace(html, /<h2 class="form-card__title">[\s\S]*?<\/h2>/, `<h2 class="form-card__title">${escape(c.formTitle)}</h2>`);
-      const form = `<form action="/${prefix}book/" class="form" method="get" autocomplete="off">
+      const form = `<form action="/${prefix}${bookPath}" class="form" method="get" autocomplete="off">
 ${c.questions.map(([label, options], i) => `<div class="field"><label for="service-question-${i}">${escape(label)}</label>
 <select id="service-question-${i}" required><option value="" disabled selected>${es ? 'Seleccione una opción' : 'Select an option'}</option>
 ${options.map(text => `<option>${escape(text)}</option>`).join('\n')}</select></div>`).join('\n')}
@@ -50,6 +51,21 @@ ${options.map(text => `<option>${escape(text)}</option>`).join('\n')}</select></
       html = html.replace('<!-- DEPLOY_METADATA -->', origin ? `<link rel="canonical" href="${origin}/${path}">\n<link rel="alternate" hreflang="en" href="${origin}/${page.slug}/">\n<link rel="alternate" hreflang="es" href="${origin}/es/${page.slug}/">\n<link rel="alternate" hreflang="x-default" href="${origin}/${page.slug}/">` : '');
       await mkdir(new URL(path, output), { recursive: true });
       await writeFile(new URL(`${path}index.html`, output), html);
+      if (page.book) {
+        const sharedFormId = es ? 'e5de6d79-14ee-4b31-98c9-0f3defac6c7b' : '8c824c55-e3b4-433b-ba13-23c1598e96a5';
+        const bookCfg = page.book[language];
+        const bookPagePath = `${prefix}${page.slug}/book/`;
+        let bookHtml = await readFile(new URL(`../${prefix}book/index.html`, import.meta.url), 'utf8');
+        if (!bookHtml.includes(sharedFormId)) throw new Error(`Booking template missing expected form ID ${sharedFormId}`);
+        bookHtml = replace(bookHtml, /<title>[\s\S]*?<\/title>/, `<title>${escape(bookCfg.title)} | Vanderwall Immigration</title>`);
+        bookHtml = replace(bookHtml, /<a class="site-header__lang" href="[^"]*"/, `<a class="site-header__lang" href="/${es ? '' : 'es/'}${page.slug}/book/"`);
+        bookHtml = replace(bookHtml, /<a class="booking__back" href="[^"]*">[\s\S]*?<\/a>/, `<a class="booking__back" href="/${prefix}${page.slug}/">${es ? '← Volver' : '← Go back'}</a>`);
+        bookHtml = replace(bookHtml, /<h1 class="booking__title">[\s\S]*?<\/h1>/, `<h1 class="booking__title">${escape(bookCfg.title)}</h1>`);
+        bookHtml = bookHtml.replaceAll(sharedFormId, bookCfg.formId);
+        bookHtml = bookHtml.replace('<!-- DEPLOY_METADATA -->', origin ? `<link rel="canonical" href="${origin}/${bookPagePath}">\n<link rel="alternate" hreflang="en" href="${origin}/${page.slug}/book/">\n<link rel="alternate" hreflang="es" href="${origin}/es/${page.slug}/book/">` : '');
+        await mkdir(new URL(bookPagePath, output), { recursive: true });
+        await writeFile(new URL(`${bookPagePath}index.html`, output), bookHtml);
+      }
     }
   }
 }

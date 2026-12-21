@@ -45,8 +45,9 @@
   if (path === '/follow-up/') start('follow-up-en');
   if (path === '/es/follow-up/') start('follow-up-es');
   if (path === '/military-parole-in-place/vsl/') start('military');
-  if (path === '/book/') start('en');
-  if (path === '/es/book/') start('es');
+  const serviceBookSlugs = ['tourist-visa', 'interview-prep', 'mandamus', 'file-review'];
+  if (path === '/book/' || serviceBookSlugs.some(slug => path === `/${slug}/book/`)) start('en');
+  if (path === '/es/book/' || serviceBookSlugs.some(slug => path === `/es/${slug}/book/`)) start('es');
   document.addEventListener('booking-calendar-opened', () => start('vsl'));
   const flow = destinations[path];
   if (flow) {
