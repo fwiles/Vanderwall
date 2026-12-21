@@ -193,6 +193,7 @@ export const servicePages = [
       eyebrow: 'B-1/B-2 visitor visas · Interview preparation',
       heading: 'Bring your family here for the moments that matter.',
       lead: 'A wedding, a birth, a graduation, the holidays. If you are helping a parent or relative apply for a U.S. visitor visa, Vanderwall Immigration prepares the DS-160 and the interview so your loved one walks in ready. We give you an honest assessment before you apply.',
+      disclaimer: 'Vanderwall Immigration is a private immigration law firm and is not affiliated with USCIS, the U.S. Department of State, or any U.S. government agency.',
       checks: ['DS-160 prepared with your relative, not just reviewed.', 'Interview coaching in English or Spanish before the appointment.', 'Experience with prior refusals, past overstays and complex histories.'],
       formTitle: 'Tell us who you want to bring',
       questions: [
@@ -232,6 +233,7 @@ export const servicePages = [
       eyebrow: 'Visas de turista B-1/B-2 · Preparación de entrevista',
       heading: 'Traiga a su familia para los momentos que importan.',
       lead: 'Una boda, un nacimiento, una graduación, las fiestas. Si está ayudando a un padre, madre o familiar a solicitar la visa de turista, Vanderwall Immigration prepara el DS-160 y la entrevista para que su ser querido llegue listo. Le damos una evaluación honesta antes de solicitar.',
+      disclaimer: 'Vanderwall Immigration es un bufete privado de abogados de inmigración y no está afiliado a USCIS, al Departamento de Estado de EE. UU. ni a ninguna agencia del gobierno de EE. UU.',
       checks: ['DS-160 preparado junto con su familiar, no solo revisado.', 'Preparación de entrevista en inglés o español antes de la cita.', 'Experiencia con negativas previas, estadías excedidas e historiales complejos.'],
       formTitle: 'Cuéntenos a quién quiere traer',
       questions: [

@@ -59,6 +59,25 @@ test('deployment emits clean bilingual static output and safe configuration', ()
         assert.match(booking, /lm_intake\("[a-f0-9-]{36}", "lm-embedded-script"/);
         assert.match(booking, /https:\/\/navi.lawmatics.com\/intake.min.js/);
         assert.doesNotMatch(booking, /DEPLOY_METADATA/);
+        assert.doesNotMatch(booking, /hero__disclaimer|site-footer__disclaimer/);
+      }
+    }
+    const privateFirmDisclaimer = {
+      en: 'Vanderwall Immigration is a private immigration law firm and is not affiliated with USCIS, the U.S. Department of State, or any U.S. government agency.',
+      es: 'Vanderwall Immigration es un bufete privado de abogados de inmigración y no está afiliado a USCIS, al Departamento de Estado de EE. UU. ni a ninguna agencia del gobierno de EE. UU.'
+    };
+    for (const lang of ['en', 'es']) {
+      const prefix = lang === 'es' ? 'es/' : '';
+      const page = readFileSync(`dist/${prefix}tourist-visa/index.html`, 'utf8');
+      assert.equal((page.match(new RegExp(privateFirmDisclaimer[lang].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length, 2, `${lang} tourist visa disclaimer must appear in the hero and footer`);
+      assert.match(page, new RegExp(`<p class="hero__disclaimer">${privateFirmDisclaimer[lang].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</p>`));
+      assert.match(page, new RegExp(`<p class="site-footer__disclaimer">${privateFirmDisclaimer[lang].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</p>`));
+      const heroDisclaimer = page.indexOf('class="hero__disclaimer"');
+      const lead = page.indexOf('class="hero__lead"');
+      const checks = page.indexOf('class="checks"');
+      assert.ok(lead < heroDisclaimer && heroDisclaimer < checks, `${lang} disclaimer must sit with the opening DS-160 copy`);
+      for (const other of ['', 'es/', 'book/', 'es/book/', 'interview-prep/', 'es/interview-prep/', 'mandamus/', 'es/mandamus/', 'file-review/', 'es/file-review/', 'fiance-visas/', 'es/fiance-visas/']) {
+        assert.doesNotMatch(readFileSync(`dist/${other}index.html`, 'utf8'), /hero__disclaimer|site-footer__disclaimer|not affiliated with USCIS|no está afiliado a USCIS/);
       }
     }
     const instant = readFileSync('dist/instant/index.html', 'utf8');

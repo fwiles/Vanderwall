@@ -24,7 +24,7 @@ export async function buildServicePages(output, origin) {
       html = replace(html, /<a class="site-header__lang" href="[^"]*"/, `<a class="site-header__lang" href="${other}"`);
       html = replace(html, /<span class="eyebrow eyebrow--on-dark">[\s\S]*?<\/span>/, `<span class="eyebrow eyebrow--on-dark">${escape(c.eyebrow)}</span>`);
       html = replace(html, /<h1 class="hero__title">[\s\S]*?<\/h1>/, `<h1 class="hero__title">${escape(c.heading)}</h1>`);
-      html = replace(html, /<p class="hero__lead">[\s\S]*?<\/p>/, `<p class="hero__lead">${escape(c.lead)}</p>`);
+      html = replace(html, /<p class="hero__lead">[\s\S]*?<\/p>/, `<p class="hero__lead">${escape(c.lead)}</p>${c.disclaimer ? `\n<p class="hero__disclaimer">${escape(c.disclaimer)}</p>` : ''}`);
       html = replace(html, /<ul class="checks">[\s\S]*?<\/ul>/, `<ul class="checks">${c.checks.map(check).join('\n')}</ul>`);
       html = replace(html, /<h2 class="form-card__title">[\s\S]*?<\/h2>/, `<h2 class="form-card__title">${escape(c.formTitle)}</h2>`);
       const form = `<form action="/${prefix}${bookPath}" class="form" method="get" autocomplete="off">
@@ -48,6 +48,9 @@ ${options.map(text => `<option>${escape(text)}</option>`).join('\n')}</select></
 <div class="faq__list">${faqs.map(([q, a, source]) => `<details class="faq__item"><summary><span>${escape(q)}</span><span class="faq__plus"><svg aria-hidden="true"><use href="#i-plus"></use></svg></span></summary><p>${escape(a)}${source ? ` <a href="${source}">${es ? 'Fuente oficial (en inglés)' : 'Official source'}</a>` : ''}</p></details>`).join('\n')}</div></div></section>`);
       html = replace(html, /<h2 class="section-title section-title--on-dark" id="cta-title">[\s\S]*?<\/h2>/, `<h2 class="section-title section-title--on-dark" id="cta-title">${escape(c.finalTitle)}</h2>`);
       html = replace(html, /<p class="final-cta__lead">[\s\S]*?<\/p>/, `<p class="final-cta__lead">${escape(c.finalLead)}</p>`);
+      if (c.disclaimer) {
+        html = replace(html, /<hr class="site-footer__divider"\/>\s*<div class="site-footer__legal">/, `<hr class="site-footer__divider"/>\n<p class="site-footer__disclaimer">${escape(c.disclaimer)}</p>\n<div class="site-footer__legal">`);
+      }
       html = html.replace('<!-- DEPLOY_METADATA -->', origin ? `<link rel="canonical" href="${origin}/${path}">\n<link rel="alternate" hreflang="en" href="${origin}/${page.slug}/">\n<link rel="alternate" hreflang="es" href="${origin}/es/${page.slug}/">\n<link rel="alternate" hreflang="x-default" href="${origin}/${page.slug}/">` : '');
       await mkdir(new URL(path, output), { recursive: true });
       await writeFile(new URL(`${path}index.html`, output), html);
