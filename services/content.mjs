@@ -181,11 +181,9 @@ export const servicePages = [
   },
   {
     slug: 'tourist-visa',
-    // Placeholder form IDs point to the existing Google General Ad intake forms until
-    // Samuel sends service-specific Lawmatics form IDs per the New Cases briefing.
     book: {
-      en: { formId: '8c824c55-e3b4-433b-ba13-23c1598e96a5', title: 'Book a free appointment about your tourist visa case' },
-      es: { formId: 'e5de6d79-14ee-4b31-98c9-0f3defac6c7b', title: 'Reserve una cita gratuita para su caso de visa de turista' }
+      en: { formId: 'e98c7fe6-96e7-4cb6-b207-f61142d24195', title: 'Book a free appointment about your tourist visa case' },
+      es: { formId: 'f7375039-0800-4ce3-9a96-a602d212d9ae', title: 'Reserve una cita gratuita para su caso de visa de turista' }
     },
     en: {
       title: 'B-1/B-2 Tourist Visa Lawyers | Vanderwall Immigration',
@@ -270,10 +268,9 @@ export const servicePages = [
   },
   {
     slug: 'interview-prep',
-    // Placeholder form IDs; swap for service-specific Lawmatics IDs when Samuel sends them.
     book: {
-      en: { formId: '8c824c55-e3b4-433b-ba13-23c1598e96a5', title: 'Book a free appointment about your interview' },
-      es: { formId: 'e5de6d79-14ee-4b31-98c9-0f3defac6c7b', title: 'Reserve una cita gratuita para su entrevista' }
+      en: { formId: '710a031f-a5cb-4bbb-b222-fcf0ad362f9c', title: 'Book a free appointment about your interview' },
+      es: { formId: '9d2da41e-8b96-4c05-be23-15f472bda134', title: 'Reserve una cita gratuita para su entrevista' }
     },
     en: {
       title: 'USCIS Interview Preparation & Attorney Attendance | Vanderwall Immigration',
@@ -356,10 +353,9 @@ export const servicePages = [
   },
   {
     slug: 'mandamus',
-    // Placeholder form IDs; swap for service-specific Lawmatics IDs when Samuel sends them.
     book: {
-      en: { formId: '8c824c55-e3b4-433b-ba13-23c1598e96a5', title: 'Book a free appointment about your delayed case' },
-      es: { formId: 'e5de6d79-14ee-4b31-98c9-0f3defac6c7b', title: 'Reserve una cita gratuita para su caso atrasado' }
+      en: { formId: '0f65a7fa-1b82-4319-ab6f-9b632ab47933', title: 'Book a free appointment about your delayed case' },
+      es: { formId: '8ae316f5-abcb-4386-842b-0836588ffdc5', title: 'Reserve una cita gratuita para su caso atrasado' }
     },
     en: {
       title: 'Mandamus Lawsuits for Delayed Immigration Cases | Vanderwall Immigration',
@@ -442,10 +438,9 @@ export const servicePages = [
   },
   {
     slug: 'file-review',
-    // Placeholder form IDs; swap for service-specific Lawmatics IDs when Samuel sends them.
     book: {
-      en: { formId: '8c824c55-e3b4-433b-ba13-23c1598e96a5', title: 'Book a free appointment about your immigration file' },
-      es: { formId: 'e5de6d79-14ee-4b31-98c9-0f3defac6c7b', title: 'Reserve una cita gratuita para revisar su expediente' }
+      en: { formId: '080b595d-b423-468f-9da9-754c048fb4cb', title: 'Book a free appointment about your immigration file' },
+      es: { formId: '53c209b4-3ac3-4e83-a68b-b5ea6d068421', title: 'Reserve una cita gratuita para revisar su expediente' }
     },
     en: {
       title: 'Immigration File Review & Second Opinion | Vanderwall Immigration',
