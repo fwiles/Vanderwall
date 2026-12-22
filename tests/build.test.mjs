@@ -46,7 +46,13 @@ test('deployment emits clean bilingual static output and safe configuration', ()
         assert.doesNotMatch(page, /DEPLOY_METADATA/);
       }
     }
-    for (const slug of ['tourist-visa', 'interview-prep', 'mandamus', 'file-review']) {
+    const dedicatedBookingForms = {
+      'tourist-visa': { en: 'e98c7fe6-96e7-4cb6-b207-f61142d24195', es: 'f7375039-0800-4ce3-9a96-a602d212d9ae' },
+      'interview-prep': { en: '710a031f-a5cb-4bbb-b222-fcf0ad362f9c', es: '9d2da41e-8b96-4c05-be23-15f472bda134' },
+      mandamus: { en: '0f65a7fa-1b82-4319-ab6f-9b632ab47933', es: '8ae316f5-abcb-4386-842b-0836588ffdc5' },
+      'file-review': { en: '080b595d-b423-468f-9da9-754c048fb4cb', es: '53c209b4-3ac3-4e83-a68b-b5ea6d068421' }
+    };
+    for (const [slug, formIds] of Object.entries(dedicatedBookingForms)) {
       for (const lang of ['en', 'es']) {
         const prefix = lang === 'es' ? 'es/' : '';
         const page = readFileSync(`dist/${prefix}${slug}/index.html`, 'utf8');
@@ -56,7 +62,8 @@ test('deployment emits clean bilingual static output and safe configuration', ()
         const booking = readFileSync(`dist/${prefix}${slug}/book/index.html`, 'utf8');
         assert.ok(booking.includes(`<html lang="${lang}">`));
         assert.ok(booking.includes(`class="site-header__lang" href="/${lang === 'es' ? '' : 'es/'}${slug}/book/"`));
-        assert.match(booking, /lm_intake\("[a-f0-9-]{36}", "lm-embedded-script"/);
+        assert.ok(booking.includes(`lm_intake("${formIds[lang]}", "lm-embedded-script", {});`), `${slug} ${lang} booking must use its dedicated Lawmatics form`);
+        assert.doesNotMatch(booking, /lm_intake\("(?:8c824c55-e3b4-433b-ba13-23c1598e96a5|e5de6d79-14ee-4b31-98c9-0f3defac6c7b)"/, `${slug} ${lang} booking must not keep the shared Lawmatics form`);
         assert.match(booking, /https:\/\/navi.lawmatics.com\/intake.min.js/);
         assert.doesNotMatch(booking, /DEPLOY_METADATA/);
         assert.doesNotMatch(booking, /hero__disclaimer|site-footer__disclaimer/);
